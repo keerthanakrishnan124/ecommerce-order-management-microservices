@@ -1,0 +1,26 @@
+
+# Maven
+**/target/
+**/mvnw
+**/mvnw.cmd
+**/.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+
+# Eclipse
+**/.classpath
+**/.project
+**/.settings/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Environment and secrets
+.env
+**/application-local.properties
+
