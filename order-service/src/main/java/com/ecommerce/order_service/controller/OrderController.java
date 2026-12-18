@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,8 +20,11 @@ import com.ecommerce.order_service.dto.ProductDto;
 import com.ecommerce.order_service.entity.Order;
 import com.ecommerce.order_service.service.OrderService;
 
+import jakarta.validation.constraints.Min;
+
 @RestController
 @RequestMapping("/api/orders")
+@Validated
 public class OrderController {
 
 	@Autowired
@@ -45,7 +49,8 @@ public class OrderController {
 	}
 	
 	@PostMapping("/order")
-	public ResponseEntity<Order> createOrder(@RequestParam Long productId, @RequestParam Integer quantiy) {
+	public ResponseEntity<Order> createOrder(@RequestParam @Min(value = 1, message = "Product ID must be greater than 0") Long productId, 
+										@RequestParam @Min(value = 1, message = "Quantity must be at least 1") Integer quantiy) {
 		Order order= orderService.createOrder(productId, quantiy);
 		return ResponseEntity.status(HttpStatus.CREATED).body(order);
 	}

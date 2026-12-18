@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.ecommerce.order_service.client.ProductClient;
 import com.ecommerce.order_service.dto.ProductDto;
 import com.ecommerce.order_service.entity.Order;
+import com.ecommerce.order_service.exception.OrderNotFoundException;
 import com.ecommerce.order_service.repository.OrderRepository;
 
 @Service
@@ -42,7 +43,7 @@ public class OrderService {
 	}
 
 	public Order getOrder(Long id) {
-		return orderRepository.findById(id).orElseThrow(() -> new RuntimeException("Order not found with ID: "+id));
+		return orderRepository.findById(id).orElseThrow(() -> new OrderNotFoundException("Order not found with ID: "+id));
 	}
 
 	public List<Order> getAllOrder() {
@@ -50,14 +51,14 @@ public class OrderService {
 	}
 
 	public Order updateOrderStatus(Long id, String status) {
-		Order order=orderRepository.findById(id).orElseThrow(() -> new RuntimeException("Order not found for id: "+id));
+		Order order=orderRepository.findById(id).orElseThrow(() -> new OrderNotFoundException("Order not found for id: "+id));
 		
 		order.setStatus(status);
 		return orderRepository.save(order);
 	}
 
 	public void deleteOrder(Long orderid) {
-		Order order=orderRepository.findById(orderid).orElseThrow(() -> new RuntimeException("Order not found for id: "+orderid));
+		Order order=orderRepository.findById(orderid).orElseThrow(() -> new OrderNotFoundException("Order not found for id: "+orderid));
 
 		orderRepository.delete(order);
 	}
